@@ -51,3 +51,28 @@ BEGIN
     RAISE NOTICE '%', soma;
 END;
 $$;
+
+---- Atividade 4 -----
+DO $$ 
+DECLARE 
+    m INT := fn_valor_aleatorio_entre(1, 100);
+    n INT := fn_valor_aleatorio_entre(1, 100);
+    inicio INT := LEAST(m, n);
+    fim INT := GREATEST(m, n);
+    arr INT[] := '{}';
+    i INT;
+    soma INT := 0;
+    texto TEXT := '';
+BEGIN 
+    FOR i IN inicio..fim LOOP
+        arr := array_append(arr, i);
+    END LOOP;
+
+    FOREACH i IN ARRAY arr LOOP
+        texto := texto || i || ' ';
+        soma := soma + i;
+    END LOOP;
+
+    RAISE NOTICE '% Sum=%', texto, soma;
+END;
+$$;
