@@ -30,3 +30,24 @@ BEGIN
     RAISE NOTICE '% valores positivos', positivos;
 END;
 $$;
+---- Atividade 3 -----
+
+DO $$ 
+DECLARE 
+    x INT := fn_valor_aleatorio_entre(20, 50);
+    y INT := fn_valor_aleatorio_entre(20, 50);
+    inicio INT;
+    fim INT;
+    soma INT := 0;
+BEGIN 
+    inicio := LEAST(x, y) + 1;
+    fim := GREATEST(x, y) - 1;
+    WHILE inicio <= fim LOOP
+        IF inicio % 2 <> 0 THEN
+            soma := soma + inicio;
+        END IF;
+        inicio := inicio + 1;
+    END LOOP;
+    RAISE NOTICE '%', soma;
+END;
+$$;
